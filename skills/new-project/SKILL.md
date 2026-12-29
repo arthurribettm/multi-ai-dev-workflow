@@ -10,7 +10,7 @@ Never overwrite an existing file blindly. Read before changing anything.
 1. Identify the target project folder (the path provided by the user or the current working directory).
 2. Read what already exists: `CLAUDE.md`, `README.md`, `package.json` (or language equivalent), `AGENTS.md`, and `HANDOFF.md`. Never read `.env`.
 3. Configure project rules:
-   - `AGENTS.md` is the shared source of truth (Antigravity and Codex read it directly; they are not guaranteed to read `CLAUDE.md`).
+   - `AGENTS.md` is the shared source of truth (many tools read it directly; the others get a short file that points to it, such as `CLAUDE.md` with `@AGENTS.md`).
    - If `CLAUDE.md` exists without `AGENTS.md`: create `AGENTS.md` with the general project rules copied from `CLAUDE.md` (overview, stack, commands, general rules) and show it to the user. Only after confirmation, add `@AGENTS.md` at the top of `CLAUDE.md` without deleting existing content. Keep Claude-only rules in `CLAUDE.md`.
    - If both exist: check that `CLAUDE.md` imports `@AGENTS.md` and that key commands (dev, build, test, lint) are documented; add anything missing.
    - If neither exists: create a short `AGENTS.md` (overview, stack, install/dev/build/test commands, key directories, rules: do not commit/push/deploy without request, never print secrets, name of `.env.example`) and a `CLAUDE.md` containing `@AGENTS.md`.

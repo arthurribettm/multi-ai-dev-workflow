@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Updates the project's HANDOFF.md with current state so any AI tool (Claude Code, Codex, Antigravity) or new session can pick up cleanly. Use at the end of a session, before hitting a quota limit, or when the user asks for "handoff" or /handoff.
+description: Updates the project's HANDOFF.md with current state so any AI tool or new session can pick up cleanly. Use at the end of a session, before hitting a quota limit, or when the user asks for "handoff" or /handoff.
 ---
 
 # Handoff
@@ -24,7 +24,7 @@ Updated: YYYY-MM-DD
 
 ## Next
 
-- [ ] <task> (owner: antigravity / claude / codex / human)
+- [ ] <task> (owner: <AI or person>)
 
 ## Decisions
 

@@ -12,7 +12,7 @@ Updated: YYYY-MM-DD
 
 ## Next
 
-- [ ] <Next task> (owner: claude / codex / antigravity / human)
+- [ ] <Next task> (owner: <AI or person>)
 
 ## Decisions
 

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="t d">
+<title id="t">Switch AIs without starting over</title>
+<desc id="d">Three AI sessions, one after another, read and write the same three project files: rules, handoff and routing.</desc>
+<rect width="1200" height="420" rx="18" fill="#14213d"/>
+<g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<text x="64" y="104" font-size="50" font-weight="700" fill="#fff">Switch AIs without</text>
+<text x="64" y="164" font-size="50" font-weight="700" fill="#ffb703">starting over.</text>
+<text x="64" y="214" font-size="22" fill="#c9d3e6">The project remembers, so the chat doesn't have to.</text>
+<g font-size="20" font-weight="600">
+<g fill="#22335a" stroke="#5f77a8" stroke-width="1.5"><rect x="64" y="284" width="150" height="64" rx="10"/><rect x="250" y="284" width="150" height="64" rx="10"/><rect x="436" y="284" width="150" height="64" rx="10"/></g>
+<g fill="#fff" text-anchor="middle"><text x="139" y="323">Any AI</text><text x="325" y="323">Another AI</text><text x="511" y="323">You, later</text></g>
+</g>
+<g stroke="#ffb703" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M220 316h22m-7-7 7 7-7 7M406 316h22m-7-7 7 7-7 7M600 316h70m-7-7 7 7-7 7"/></g>
+<rect x="690" y="62" width="446" height="296" rx="14" fill="#fff"/>
+<g fill="#14213d"><text x="724" y="108" font-size="18" fill="#5b6780">your-project/</text>
+<g font-size="23" font-weight="700"><text x="724" y="160">AGENTS.md</text><text x="724" y="232">HANDOFF.md</text><text x="724" y="304">ROUTING.md</text></g>
+<g font-size="18" fill="#46536e"><text x="724" y="186">how we work here</text><text x="724" y="258">where we stopped, and what's next</text><text x="724" y="330">which AI gets which task</text></g></g>
+</g></svg>
