@@ -1,3 +1,5 @@
+[English](README.md) · [Português](README.pt-BR.md)
+
 ![Switch AIs without starting over: any AI reads the same project files](docs/banner.svg)
 
 # Multi-AI dev workflow
