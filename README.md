@@ -6,18 +6,7 @@ I talk to one AI. It decides what matters, hands the work to the others and tell
 
 I use this every day, with Claude, Codex and Gemini, across several projects and two computers. This repository explains how it works and has a [kit ready to copy](#copy-the-kit).
 
-```mermaid
-flowchart TD
-    Me([Me]) <--> A[Assistant<br/>talks, prioritizes, pushes back]
-    A -->|queue| O[Operations<br/>runs and checks]
-    A -->|requests| H[Hubs<br/>one owner per project]
-    O --> W1[Worker]
-    H --> W2[Worker]
-    O -->|inbox| A
-    H -->|inbox| A
-    H -->|status| P[(Dashboard)]
-    P <--> Me
-```
+![Diagram: I talk to the Assistant. It hands work to the Hubs, one per project, and to Operations, which opens workers and tests what they return. Results reach the Assistant through an inbox. The memory lives in files: status, context, decisions and my notes.](docs/team-en.png)
 
 ## Who does what
 
@@ -30,6 +19,8 @@ flowchart TD
 | **Infrastructure** | Looks after the bots, the scripts and both computers | No |
 
 Any AI can take any role. I pick the cheapest one that does the task well: [how to choose](ROUTING.md).
+
+![Diagram: three levels, fast, standard and strongest, each with models from Claude, Gemini and GPT. Start low and go up if the AI struggles.](docs/levels-en.png)
 
 ## The path of a request
 
