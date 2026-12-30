@@ -6,7 +6,18 @@ Eu falo com uma IA só. Ela decide o que importa, passa o trabalho para as outra
 
 Uso isto todo dia, com Claude, Codex e Gemini, em vários projetos e dois computadores. Este repositório explica como funciona e traz um [kit pronto para copiar](#copie-o-kit).
 
-![Desenho: eu falo com o Assistente. Ele passa trabalho aos Hubs, um por projeto, e à Operação, que abre workers e testa o que volta. Os resultados chegam ao Assistente por uma caixa de entrada. A memória fica em arquivos: status, contexto, decisões e minhas notas.](docs/team-pt.png)
+```mermaid
+flowchart TD
+    Eu([Eu]) <--> A[Assistente<br/>conversa, prioriza, questiona]
+    A -->|fila| O[Operação<br/>executa e confere]
+    A -->|pedidos| H[Hubs<br/>um dono por projeto]
+    O --> W1[Worker]
+    H --> W2[Worker]
+    O -->|caixa de entrada| A
+    H -->|caixa de entrada| A
+    H -->|status| P[(Painel)]
+    P <--> Eu
+```
 
 ## Quem faz o quê
 
@@ -19,8 +30,6 @@ Uso isto todo dia, com Claude, Codex e Gemini, em vários projetos e dois comput
 | **Infraestrutura** | Cuida dos robôs, dos scripts e dos dois computadores | Não |
 
 A IA de cada papel pode mudar. Escolho a mais barata que faz bem a tarefa: [como escolher](ROUTING.md).
-
-![Desenho: três níveis, rápido, padrão e mais forte, cada um com modelos do Claude, do Gemini e do GPT. Comece embaixo e suba se a IA penar.](docs/levels-pt.png)
 
 ## O caminho de um pedido
 
