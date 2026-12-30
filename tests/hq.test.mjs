@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { appendFileSync, cpSync, existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, cpSync, existsSync, mkdtempSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -75,6 +75,12 @@ test("the command line works from another folder, with spaces in the path", () =
   assert.equal(bad.status, 1); assert.match(bad.stderr, /Unknown project/); assert.ok(!existsSync(join(dir, "status/nope.json")));
   appendFileSync(join(dir, "AGENTS.md"), "\n[x](gone.md)\n");
   assert.equal(spawnSync(process.execPath, [join(dir, "hq.mjs"), "check"]).status, 1);
+});
+
+test("the command line also works through a linked folder", () => {
+  const link = join(mkdtempSync(join(tmpdir(), "hq-link-")), "kit");
+  symlinkSync(copy(), link, "junction");
+  assert.match(execFileSync(process.execPath, [join(link, "hq.mjs"), "project", "Shop"], { encoding: "utf8" }), /Created/);
 });
 
 test("slug", () => assert.equal(slug("  Ação Nº 1! "), "acao-no-1".replace("no", "n")));
