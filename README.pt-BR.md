@@ -1,65 +1,78 @@
 [English](README.md) · [Português](README.pt-BR.md)
 
-![Troque de IA sem recomeçar do zero: qualquer IA lê os mesmos arquivos do projeto](docs/banner.svg)
+# Uma conversa, várias IAs
 
-# Multi-AI dev workflow
+Eu falo com uma IA só. Ela decide o que importa, passa o trabalho para as outras e me conta o que preciso saber.
 
-Você está no meio de uma funcionalidade e a sua IA bate no limite. Você abre outra, e ela não sabe de nada.
+Uso isto todo dia, com Claude, Codex e Gemini, em vários projetos e dois computadores. Este repositório explica como funciona e traz os arquivos para você montar o seu.
 
-Este é um pequeno conjunto de arquivos que resolve isso. Use com duas IAs, cinco, ou apenas uma que esquece.
+```mermaid
+flowchart TD
+    Eu([Eu]) <--> A[Assistente<br/>conversa, prioriza, questiona]
+    A -->|fila| O[Operação<br/>executa e confere]
+    A -->|pedidos| H[Hubs<br/>um dono por projeto]
+    O --> W1[Worker]
+    H --> W2[Worker]
+    O -->|caixa de entrada| A
+    H -->|caixa de entrada| A
+    H -->|status| P[(Painel)]
+    P <--> Eu
+```
 
-## Teste em um projeto
+## Quem faz o quê
 
-1. Copie [`AGENTS.md`](templates/AGENTS.md) e [`HANDOFF.md`](templates/HANDOFF.md) para o seu projeto e preencha as lacunas.
-2. Antes de parar, diga à sua IA:
+| Papel | Trabalho | Fala comigo? |
+|---|---|---|
+| **Assistente** | Guarda a visão geral, discorda quando precisa e escreve o plano do dia | Sempre |
+| **Operação** | Pega o próximo item da fila, entrega a um worker e testa o que volta | Não |
+| **Hub** | É dono de um projeto: conhece as regras, o histórico e o próximo passo | Só quando quero detalhe |
+| **Worker** | Faz uma tarefa fechada e vai embora | Não |
+| **Infraestrutura** | Cuida dos robôs, dos scripts e dos dois computadores | Não |
 
-   > Atualize o HANDOFF.md com o ponto em que estamos, o que vem a seguir e o que decidimos.
+A IA de cada papel pode mudar. Escolho a mais barata que faz bem a tarefa: [como escolher](ROUTING.md).
 
-3. Abra qualquer outra IA na mesma pasta e diga:
+## O caminho de um pedido
 
-   > Leia AGENTS.md e HANDOFF.md e continue.
+1. Eu peço no chat, do meu jeito.
+2. O Assistente define como é um bom resultado e escreve na [fila](system/QUEUE.md).
+3. A Operação abre um worker com um [pedido fechado](system/worker-brief.md): o que fazer, onde pode mexer e como provar que ficou pronto.
+4. A Operação abre o resultado e testa. **Relatório de IA não é prova.**
+5. Uma linha cai na [caixa de entrada](system/INBOX.md). O Assistente lê e me conta só o que importa.
 
-A ideia inteira é essa. Tudo abaixo é opcional.
+## Dois modos
 
-## O que vem no pacote
-
-| Arquivo | Para que serve |
+| Estou por perto | Estou fora ou dormindo |
 |---|---|
-| [`templates/AGENTS.md`](templates/AGENTS.md) | As regras do projeto, escritas uma vez só |
-| [`templates/HANDOFF.md`](templates/HANDOFF.md) | Onde o trabalho parou, o que vem a seguir e por quê |
-| [`ROUTING.md`](ROUTING.md) | Como escolher uma IA para cada tarefa sem queimar seus limites |
-| [`skills/handoff`](skills/handoff/SKILL.md) | Escreve o handoff para você |
-| [`skills/new-project`](skills/new-project/SKILL.md) | Configura os arquivos em um projeto |
-| [`skills/daily-plan`](skills/daily-plan/SKILL.md) | Transforma a lista de hoje em sessões separadas de IA, com prompts prontos para colar |
+| **Parceiro:** a IA traz opções, recomenda uma e espera meu sim nas coisas grandes | **Piloto:** ela não pergunta nada, segue o que já foi decidido e anota cada ação |
 
-Sua ferramenta não lê `AGENTS.md`? Dê a ela um arquivo de uma linha apontando para lá. [`templates/CLAUDE.md`](templates/CLAUDE.md) faz isso para o Claude Code.
+Quando volto do piloto, a primeira mensagem tem até oito linhas: o que foi feito, o que travou e o que depende de mim.
 
-## Hábitos que ajudam
+## O que nenhuma IA faz
 
-- **Uma tarefa, uma sessão, uma branch.** Duas IAs nos mesmos arquivos fazem bagunça. [Git worktrees](https://git-scm.com/docs/git-worktree) mantêm tudo separado.
-- **Comece pelo modelo mais barato.** Suba de nível quando ele patinar, não antes.
-- **Não divida tarefas pequenas.** Cada nova sessão precisa ler o projeto de novo.
-- **Peça uma segunda opinião quando importa.** Login, dados, dinheiro, produção: deixe uma IA diferente revisar essas partes.
-- **Mantenha segredos fora de tudo isso.** Esses arquivos são lidos por todas as ferramentas que você usa.
+Pagar, usar senha, resolver captcha ou escrever para outra pessoa em meu nome. Regra escrita ajuda, mas pode ser esquecida. Por isso, para os casos mais graves, um script bloqueia a ação antes que ela aconteça.
 
-## Compartilhe skills entre ferramentas
+## O que deu errado e virou regra
 
-Skills são pastas com instruções que uma IA pode carregar. Mantenha uma única cópia e crie links onde suas ferramentas procuram:
+| O que aconteceu | O que mudou |
+|---|---|
+| Os relatórios caíam no meio da minha conversa | Eles vão para um arquivo, e só urgência interrompe |
+| O aplicativo desligava o chat parado, e o alarme ia junto | O despertador fica fora do chat, no agendador do sistema |
+| Uma decisão ficou só na conversa e se perdeu na sessão seguinte | O que importa vai para um arquivo antes de a sessão acabar |
+| A lista do que dependia de mim passou de 30 itens, e parei de olhar | Só entra o que uma IA não consegue resolver, e o urgente tem limite |
+| Um worker disse "pronto" e não estava | Quem confere não é quem fez |
 
-```bash
-# macOS e Linux
-./scripts/link-skills.sh ~/.claude/skills ~/.agents/skills
-```
+## Comece pequeno
 
-```powershell
-# Windows
-.\scripts\link-skills.ps1 -All -SourceRoot "$HOME\.claude\skills" -TargetRoots "$HOME\.agents\skills"
-```
+Você não precisa de tudo isto. Eu comecei com dois arquivos.
 
-Para ver antes o que aconteceria, use `./scripts/link-skills.sh --dry-run ...`, ou adicione `-DryRun` no final no Windows. Pastas que já existem não são alteradas.
+1. **Uma IA que esquece:** copie [`AGENTS.md`](templates/AGENTS.md) e [`HANDOFF.md`](templates/HANDOFF.md) para o projeto. O primeiro guarda as regras; o segundo, onde você parou.
+2. **Duas ou mais IAs:** acrescente o [guia de escolha](ROUTING.md) e o [pedido de worker](system/worker-brief.md).
+3. **Vários projetos:** acrescente [os papéis](system/roles.md), a fila, a caixa de entrada e os [modos](system/modes.md).
 
-## Deixe com a sua cara
+## Limites
 
-Renomeie o que quiser, apague o que não precisa, troque pelas suas ferramentas. Se encontrar um hábito melhor, [abra uma issue](https://github.com/arthurribettm/multi-ai-dev-workflow/issues).
+- É o meu jeito de trabalhar, não um produto. Os arquivos servem para qualquer IA que leia uma pasta; abrir os chats e mandar mensagens entre eles depende do aplicativo que você usa.
+- Várias IAs gastam mais. Cada uma precisa ler o projeto de novo, então tarefa pequena fica em uma sessão só.
+- Ainda erra. A conferência diminui o erro e não o elimina.
 
 [MIT](LICENSE)

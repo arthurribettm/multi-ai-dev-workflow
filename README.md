@@ -1,65 +1,78 @@
 [English](README.md) · [Português](README.pt-BR.md)
 
-![Switch AIs without starting over: any AI reads the same project files](docs/banner.svg)
+# One conversation, many AIs
 
-# Multi-AI dev workflow
+I talk to one AI. It decides what matters, hands the work to the others and tells me what I need to know.
 
-You're halfway through a feature and your AI hits its limit. You open another one, and it knows nothing.
+I use this every day, with Claude, Codex and Gemini, across several projects and two computers. This repository explains how it works and has the files to build your own.
 
-This is a small set of files that fixes that. Use it with two AIs, five, or just one that forgets.
+```mermaid
+flowchart TD
+    Me([Me]) <--> A[Assistant<br/>talks, prioritizes, pushes back]
+    A -->|queue| O[Operations<br/>runs and checks]
+    A -->|requests| H[Hubs<br/>one owner per project]
+    O --> W1[Worker]
+    H --> W2[Worker]
+    O -->|inbox| A
+    H -->|inbox| A
+    H -->|status| P[(Dashboard)]
+    P <--> Me
+```
 
-## Try it on one project
+## Who does what
 
-1. Copy [`AGENTS.md`](templates/AGENTS.md) and [`HANDOFF.md`](templates/HANDOFF.md) into your project and fill in the blanks.
-2. Before you stop, tell your AI:
+| Role | Job | Talks to me? |
+|---|---|---|
+| **Assistant** | Keeps the big picture, disagrees when needed and writes the plan for the day | Always |
+| **Operations** | Takes the next item in the queue, gives it to a worker and tests what comes back | No |
+| **Hub** | Owns one project: knows its rules, its history and the next step | Only when I want detail |
+| **Worker** | Does one closed task and leaves | No |
+| **Infrastructure** | Looks after the bots, the scripts and both computers | No |
 
-   > Update HANDOFF.md with where we are, what's next and what we decided.
+Any AI can take any role. I pick the cheapest one that does the task well: [how to choose](ROUTING.md).
 
-3. Open any other AI in the same folder and say:
+## The path of a request
 
-   > Read AGENTS.md and HANDOFF.md, then continue.
+1. I ask in the chat, in my own words.
+2. The Assistant defines what a good result looks like and writes it in the [queue](system/QUEUE.md).
+3. Operations opens a worker with a [closed brief](system/worker-brief.md): what to do, where it can touch and how to prove it is done.
+4. Operations opens the result and tests it. **An AI's report is not proof.**
+5. One line lands in the [inbox](system/INBOX.md). The Assistant reads it and tells me only what matters.
 
-That's the whole idea. Everything below is optional.
+## Two modes
 
-## What's in the box
-
-| File | What it's for |
+| I'm around | I'm out or asleep |
 |---|---|
-| [`templates/AGENTS.md`](templates/AGENTS.md) | The rules of the project, written once |
-| [`templates/HANDOFF.md`](templates/HANDOFF.md) | Where the work stopped, what's next and why |
-| [`ROUTING.md`](ROUTING.md) | How to choose an AI for each task without burning your limits |
-| [`skills/handoff`](skills/handoff/SKILL.md) | Writes the handoff for you |
-| [`skills/new-project`](skills/new-project/SKILL.md) | Sets up the files in a project |
-| [`skills/daily-plan`](skills/daily-plan/SKILL.md) | Turns today's list into separate AI sessions, with prompts ready to paste |
+| **Partner:** the AI brings options, recommends one and waits for my yes on big things | **Pilot:** it asks nothing, follows what was already decided and writes down every action |
 
-Your tool doesn't read `AGENTS.md`? Give it a one-line file that points there. [`templates/CLAUDE.md`](templates/CLAUDE.md) does this for Claude Code.
+When I come back from pilot, the first message has at most eight lines: what was done, what got stuck and what depends on me.
 
-## Habits that help
+## What no AI does
 
-- **One task, one session, one branch.** Two AIs in the same files make a mess. [Git worktrees](https://git-scm.com/docs/git-worktree) keep them apart.
-- **Start with the cheap model.** Move up when it struggles, not before.
-- **Don't split small jobs.** Each new session has to read the project again.
-- **Get a second opinion when it matters.** Login, data, money, production: let a different AI review those.
-- **Keep secrets out of all of it.** These files get read by every tool you use.
+Pay, use a password, solve a captcha or write to someone else in my name. A written rule helps, but it can be forgotten. So for the most serious cases, a script blocks the action before it happens.
 
-## Share skills between tools
+## What went wrong and became a rule
 
-Skills are folders with instructions an AI can load. Keep one copy and link it wherever your tools look:
+| What happened | What changed |
+|---|---|
+| Reports landed in the middle of my conversation | They go to a file, and only urgent things interrupt |
+| The app closed idle chats, and their alarms went with them | The alarm clock lives outside the chat, in the system scheduler |
+| A decision stayed in the conversation and was lost in the next session | What matters goes to a file before the session ends |
+| The list of things that needed me passed 30 items, and I stopped looking | Only what an AI can't solve gets in, and urgent items have a limit |
+| A worker said "done" and it wasn't | Whoever checks is not whoever did it |
 
-```bash
-# macOS and Linux
-./scripts/link-skills.sh ~/.claude/skills ~/.agents/skills
-```
+## Start small
 
-```powershell
-# Windows
-.\scripts\link-skills.ps1 -All -SourceRoot "$HOME\.claude\skills" -TargetRoots "$HOME\.agents\skills"
-```
+You don't need all of this. I started with two files.
 
-To see what would happen first, use `./scripts/link-skills.sh --dry-run ...`, or add `-DryRun` at the end on Windows. Folders that already exist are left alone.
+1. **One AI that forgets:** copy [`AGENTS.md`](templates/AGENTS.md) and [`HANDOFF.md`](templates/HANDOFF.md) into your project. The first keeps the rules; the second, where you stopped.
+2. **Two or more AIs:** add the [routing guide](ROUTING.md) and the [worker brief](system/worker-brief.md).
+3. **Several projects:** add [the roles](system/roles.md), the queue, the inbox and the [modes](system/modes.md).
 
-## Make it yours
+## Limits
 
-Rename things, delete what you don't need, swap in your own tools. If you find a better habit, [open an issue](https://github.com/arthurribettm/multi-ai-dev-workflow/issues).
+- This is how I work, not a product. The files work with any AI that can read a folder; opening chats and sending messages between them depends on the app you use.
+- More AIs cost more. Each one has to read the project again, so small tasks stay in one session.
+- It still makes mistakes. Checking reduces them and doesn't remove them.
 
 [MIT](LICENSE)
