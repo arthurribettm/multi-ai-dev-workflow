@@ -4,7 +4,7 @@
 
 I talk to one AI. It decides what matters, hands the work to the others and tells me what I need to know.
 
-I use this every day, with Claude, Codex and Gemini, across several projects and two computers. This repository explains how it works and has the files to build your own.
+I use this every day, with Claude, Codex and Gemini, across several projects and two computers. This repository explains how it works and has a [kit ready to copy](#copy-the-kit).
 
 ```mermaid
 flowchart TD
@@ -34,10 +34,32 @@ Any AI can take any role. I pick the cheapest one that does the task well: [how 
 ## The path of a request
 
 1. I ask in the chat, in my own words.
-2. The Assistant defines what a good result looks like and writes it in the [queue](system/QUEUE.md).
-3. Operations opens a worker with a [closed brief](system/worker-brief.md): what to do, where it can touch and how to prove it is done.
+2. The Assistant defines what a good result looks like and writes it in the [queue](kit/operations/QUEUE.md).
+3. Operations opens a worker with a [closed brief](kit/briefs/worker.md): what to do, where it can touch and how to prove it is done.
 4. Operations opens the result and tests it. **An AI's report is not proof.**
-5. One line lands in the [inbox](system/INBOX.md). The Assistant reads it and tells me only what matters.
+5. One line lands in the [inbox](kit/assistant/INBOX.md). The Assistant reads it and tells me only what matters.
+
+## The memory: Obsidian
+
+A chat forgets. So each project has a folder of text files, which I open in [Obsidian](https://obsidian.md) and the AIs read directly. Any new AI joins the project by reading the same files.
+
+| File | Answers | Who writes |
+|---|---|---|
+| `PANEL` | Where is the project today? | The AI, at the end of each session |
+| `CONTEXT` | What is it, what for and with which rules? | Changes little |
+| `DECISIONS` | What did we decide, and why? | The AI records it, with a fixed number |
+| `MY-NOTES` | What do I think about it? | **Only me.** The AI reads it and never deletes |
+| `AI-NOTES` | What was tried and didn't work? | The AI |
+
+The reason behind each decision matters most. Without it, the next AI suggests again what was already ruled out.
+
+## The dashboard
+
+![Example dashboard: what needs me on the left and the projects on the right](docs/dashboard.png)
+
+It answers two questions: **what needs me** and **how each project is doing**. The AIs don't edit it. Each Hub updates only the status of its own project, and the dashboard is built from that.
+
+Mine lives in Notion, so I can open it on my phone: a script takes the status there and brings my answers back. The kit has a simpler version that opens in the browser and needs no account. The projects in the picture are made up.
 
 ## Two modes
 
@@ -57,17 +79,50 @@ Pay, use a password, solve a captcha or write to someone else in my name. A writ
 |---|---|
 | Reports landed in the middle of my conversation | They go to a file, and only urgent things interrupt |
 | The app closed idle chats, and their alarms went with them | The alarm clock lives outside the chat, in the system scheduler |
-| A decision stayed in the conversation and was lost in the next session | What matters goes to a file before the session ends |
-| The list of things that needed me passed 30 items, and I stopped looking | Only what an AI can't solve gets in, and urgent items have a limit |
-| A worker said "done" and it wasn't | Whoever checks is not whoever did it |
+| What lived only in the conversation was gone when the chat closed or filled up | What matters goes to a file before the session ends |
+| The list of things that needed me reached 39 items and got tiring | Only what an AI can't solve gets in, and urgent items have a limit |
+| An AI's report sounds right even when it isn't | Whoever checks opens the result, and is not whoever did it |
 
-## Start small
+## Copy the kit
 
-You don't need all of this. I started with two files.
+You need [Node](https://nodejs.org) 20 or newer and an AI that can read and write files in a folder.
 
-1. **One AI that forgets:** copy [`AGENTS.md`](templates/AGENTS.md) and [`HANDOFF.md`](templates/HANDOFF.md) into your project. The first keeps the rules; the second, where you stopped.
-2. **Two or more AIs:** add the [routing guide](ROUTING.md) and the [worker brief](system/worker-brief.md).
-3. **Several projects:** add [the roles](system/roles.md), the queue, the inbox and the [modes](system/modes.md).
+1. Download this repository and copy the [`kit`](kit) folder anywhere you like. In Obsidian, use "Open folder as vault".
+2. Create your first project:
+
+   ```bash
+   node hq.mjs project "My project"
+   ```
+
+3. Open your AI in that folder and paste:
+
+   > You are the Assistant. Read AGENTS.md and assistant/ROLE.md. Ask me questions, one at a time, until you can fill in my project's CONTEXT.md and the priorities in NOW.md. Do not invent anything.
+
+4. Open another chat, call it "My project · Hub" and paste:
+
+   > You are the Hub of this project. Read AGENTS.md and its folder in brain. Tell me in three lines where it stands and what comes next.
+
+5. See the dashboard and look for problems:
+
+   ```bash
+   node hq.mjs dashboard
+   node hq.mjs check
+   ```
+
+`check` tells you when a project has gone quiet, a deadline passed, a link broke, too much is urgent or a file looks like it has a secret. It knows some common key formats, not all of them.
+
+## How I recommend using it
+
+- **First week:** only the Assistant, one project and the memory. If that doesn't help, the rest won't either.
+- **Then:** one Hub for each project you touch every week. A stopped project doesn't need an open chat.
+- **Operations and pilot come last,** when the queue has work that doesn't depend on you.
+- **In the morning:** ask for the summary and pick up to three things. **At night:** ask it to write down what changed.
+- **Small task:** do it in the same conversation. Opening another AI costs more than solving it.
+- **Once a week:** run `check` and close what no longer matters.
+
+Pilot mode needs something to wake the chat, such as the system scheduler, and an app that accepts messages from outside. The kit has the rules, not that program. I use Orca to open the chats and send messages between them.
+
+**Only one AI and one project?** Two files are enough: [`AGENTS.md`](templates/AGENTS.md) with the rules, and [`HANDOFF.md`](templates/HANDOFF.md) with where you stopped.
 
 ## Limits
 
