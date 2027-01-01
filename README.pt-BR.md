@@ -93,14 +93,20 @@ Precisa do [Node](https://nodejs.org) 20 ou mais novo e de uma IA que leia e esc
 
    > Você é o Hub deste projeto. Leia AGENTS.md e a pasta dele em brain. Diga em três linhas onde ele está e qual é o próximo passo.
 
-5. Veja o painel e procure problemas:
+5. Guarde o próximo passo que o Hub disse. O nome do projeto vira `meu-projeto`:
+
+   ```bash
+   node hq.mjs set meu-projeto --next "Preencher o CONTEXT.md com o Assistente"
+   ```
+
+6. Veja o painel e procure problemas:
 
    ```bash
    node hq.mjs dashboard
    node hq.mjs check
    ```
 
-O `check` avisa quando um projeto ficou sem notícia, um prazo passou, um link quebrou, há urgência demais ou um arquivo parece ter uma senha. Ele reconhece alguns formatos comuns de chave, não todos.
+O `check` avisa quando um projeto ficou sem notícia ou sem próximo passo, um prazo passou, um link quebrou, há urgência demais ou um arquivo parece ter uma senha. Ele reconhece alguns formatos comuns de chave, não todos.
 
 ## Como eu recomendo usar
 
@@ -114,6 +120,8 @@ O `check` avisa quando um projeto ficou sem notícia, um prazo passou, um link q
 O modo piloto precisa de algo que acorde o chat, como o agendador do sistema, e de um aplicativo que aceite mensagens de fora. O kit traz as regras, não esse programa. Eu uso o Orca para abrir os chats e mandar mensagens entre eles.
 
 **Tem só uma IA e um projeto?** Bastam dois arquivos: [`AGENTS.md`](templates/AGENTS.md), com as regras, e [`HANDOFF.md`](templates/HANDOFF.md), com onde você parou.
+
+**Extras:** três [skills](skills) prontas, para planejar o dia, passar o trabalho adiante e preparar um projeto, e dois [scripts](scripts) que ligam uma pasta de skills a mais de uma IA.
 
 ## Limites
 

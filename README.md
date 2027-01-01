@@ -93,14 +93,20 @@ You need [Node](https://nodejs.org) 20 or newer and an AI that can read and writ
 
    > You are the Hub of this project. Read AGENTS.md and its folder in brain. Tell me in three lines where it stands and what comes next.
 
-5. See the dashboard and look for problems:
+5. Save the next step the Hub gave you. The name of the project turns into `my-project`:
+
+   ```bash
+   node hq.mjs set my-project --next "Fill in CONTEXT.md with the Assistant"
+   ```
+
+6. See the dashboard and look for problems:
 
    ```bash
    node hq.mjs dashboard
    node hq.mjs check
    ```
 
-`check` tells you when a project has gone quiet, a deadline passed, a link broke, too much is urgent or a file looks like it has a secret. It knows some common key formats, not all of them.
+`check` tells you when a project has gone quiet or has no next step, a deadline passed, a link broke, too much is urgent or a file looks like it has a secret. It knows some common key formats, not all of them.
 
 ## How I recommend using it
 
@@ -114,6 +120,8 @@ You need [Node](https://nodejs.org) 20 or newer and an AI that can read and writ
 Pilot mode needs something to wake the chat, such as the system scheduler, and an app that accepts messages from outside. The kit has the rules, not that program. I use Orca to open the chats and send messages between them.
 
 **Only one AI and one project?** Two files are enough: [`AGENTS.md`](templates/AGENTS.md) with the rules, and [`HANDOFF.md`](templates/HANDOFF.md) with where you stopped.
+
+**Extras:** three ready-made [skills](skills), to plan the day, hand work over and prepare a project, and two [scripts](scripts) that link a skills folder to more than one AI.
 
 ## Limits
 

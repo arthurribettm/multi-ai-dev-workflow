@@ -84,3 +84,16 @@ test("the command line also works through a linked folder", () => {
 });
 
 test("slug", () => assert.equal(slug("  Ação Nº 1! "), "acao-no-1".replace("no", "n")));
+
+for (const readme of ["README.md", "README.pt-BR.md"]) test(`the steps in ${readme} work from start to end`, () => {
+  const dir = copy();
+  const steps = [...readFileSync(readme, "utf8").matchAll(/^\s*(node hq\.mjs .+?)\s*$/gm)].map((m) => m[1]);
+  assert.ok(steps.some((s) => s.includes(" project ")) && steps.at(-1).endsWith(" check"), steps.join("\n"));
+  let last;
+  for (const step of steps) {
+    const args = [...step.matchAll(/"([^"]*)"|(\S+)/g)].map((m) => m[1] ?? m[2]).slice(1);
+    last = spawnSync(process.execPath, args, { cwd: dir, encoding: "utf8" });
+    assert.equal(last.status, 0, `${step}\n${last.stdout}${last.stderr}`);
+  }
+  assert.match(last.stdout, /No problems found/);
+});
